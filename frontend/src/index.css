@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Design Tokens ─────────────────────────────────────────────────────── */
+:root {
+  --bg-canvas: #f8fafc;
+  --surface: #ffffff;
+  --ink-primary: #1e2a24;
+  --ink-secondary: #5c6b63;
+  --brand-primary: #2d6a56;
+  --brand-primary-hover: #245846;
+  --brand-vibrant: #a1f069;
+  --accent-correction: #c97b4a;
+  --accent-positive: #4f8a6d;
+  --border-subtle: #e2e8f0;
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  min-height: 100dvh;
+}
+
+/* ─── Focus Ring (brand-primary, keyboard only) ─────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─── Grammar Error Underline ───────────────────────────────────────────────── */
+.error-underline {
+  text-decoration: underline wavy var(--accent-correction);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 2px 0;
+  background-color: color-mix(in srgb, var(--accent-correction) 8%, transparent);
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+.error-underline:hover,
+.error-underline:focus-visible {
+  background-color: color-mix(in srgb, var(--accent-correction) 15%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-correction) 15%, transparent);
+  outline: none;
+}
+
+/* ─── Shimmer Skeleton ───────────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--border-subtle) 25%,
+    #edf0ed 50%,
+    var(--border-subtle) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.6s linear infinite;
+  border-radius: 6px;
+}
+
+/* ─── Reduced Motion ─────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Audio Scrub Bar (range input) ─────────────────────────────────────────── */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-subtle);
+  outline: none;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  cursor: pointer;
+  border: none;
+}

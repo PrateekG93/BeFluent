@@ -1,0 +1,14 @@
+{
+  "name": "fluentfeed-proxy",
+  "version": "1.0.0",
+  "description": "Thin Express proxy — forwards FluentFeed frontend requests to FastAPI backend",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "cors": "*",
+    "express": "*",
+    "http-proxy-middleware": "*"
+  }
+}
