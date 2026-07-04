@@ -20,12 +20,7 @@ const CEFR_DESCRIPTIONS: Record<string, string> = {
   C2: 'Proficient',
 };
 
-function cefrLabel(band: string) {
-  // Backend may return "B2 — Upper Intermediate" already — split and use as-is,
-  // or just look up the short code in the local map.
-  if (band.includes('—') || band.includes('-')) return band;
-  return CEFR_DESCRIPTIONS[band] ?? band;
-}
+
 
 /**
  * SVG circular confidence ring.
